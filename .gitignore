@@ -1,0 +1,29 @@
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+*.idx
+*.ilg
+*.ind
+*.bcf
+*.run.xml
+*.xdv
+*.dvi
+
+# 编辑器构建输出目录（保留根目录的 main.pdf）
+build/
+
+# 系统文件
+.DS_Store
+Thumbs.db

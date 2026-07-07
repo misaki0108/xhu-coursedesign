@@ -1,0 +1,268 @@
+%==================================================================
+% 西华大学课程设计说明书 模板示例
+%
+% 编译方法（XeLaTeX，需连续编译两次以生成目录）：
+%   xelatex -interaction=nonstopmode -halt-on-error main.tex
+%   xelatex -interaction=nonstopmode -halt-on-error main.tex
+%
+% 本文件演示 xhu-coursedesign 类的用法。封面信息通过 \coursename
+% 等命令填写，正文结构按学院常规要求组织，请按实际课程设计替换内容。
+%==================================================================
+\documentclass{xhu-coursedesign}
+
+%%---------- 封面信息 ----------
+\coursename{电子技术课程设计}
+\coursetitle{示例题目：某某电路设计}
+\college{电气与电子信息学院}
+\studentname{张三}
+\major{电气工程及其自动化}
+\studentid{312024xxxxxxxx}
+\advisor{李四}
+\coursedate{2026 年 6 月 24 日}
+
+\begin{document}
+
+%%---------- 封面 ----------
+\makecover
+
+%%---------- 摘要 ----------
+\begin{abstractpage}
+
+\begin{cnabstract}
+此处为中文摘要正文。摘要应概括课程设计的目的、方法、主要模块和结论，一般
+200--400 字。本模板由《电子技术课程设计报告》提炼而成，封面、页眉、目录、
+标题、图表编号和参考文献样式均已按西华大学课程设计说明书的要求配置，撰写
+时只需替换正文内容即可。
+\end{cnabstract}
+\cnkeywords{课程设计；数字逻辑；模板；LaTeX}
+
+\begin{enabstract}
+This is the English abstract. It should briefly describe the objective,
+method, main modules and conclusion of the course design. The template
+is extracted from an electronic-technology course design report and
+configured according to the Xihua University course design specification.
+\end{enabstract}
+\enkeywords{course design; digital logic; template; LaTeX}
+
+\end{abstractpage}
+
+%%---------- 目录 ----------
+\maketoc
+
+%%---------- 正文 ----------
+\startbody
+
+\section{前言}
+
+\subsection{设计背景与意义}
+
+说明课题来源、设计背景以及该课程设计在专业培养中的作用。把课堂所学的
+理论与一个完整的小型系统结合起来，可以加深对器件功能表、真值表和时序
+关系的理解。
+
+数字电路的基本分析方法、组合逻辑化简和时序逻辑状态描述主要参考数字
+电子技术教材中的相关内容\cite{yanshi,kang}。
+
+\subsection{设计目标}
+
+用一段文字写清本设计要实现的功能、主要技术指标和验收依据。指标建议以
+表格形式列出，如表~\ref{tab:req} 所示。
+
+\begin{table}[H]
+\centering
+\caption{系统主要功能指标}
+\label{tab:req}
+\begin{tabularx}{0.94\textwidth}{c l X}
+\toprule
+序号 & 指标项目 & 设计要求\\
+\midrule
+1 & 功能一 & 简要描述该项功能应达到的要求\\
+2 & 功能二 & 简要描述该项功能应达到的要求\\
+3 & 功能三 & 简要描述该项功能应达到的要求\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{电路方案设计}
+
+\subsection{总体结构与信号流}
+
+系统的总体信号流如图~\ref{fig:basic-block} 所示。
+
+\begin{figure}[H]
+	\centering
+	\resizebox{\textwidth}{!}{%
+		\begin{tikzpicture}[
+			node distance=10mm and 12mm,
+			block/.style={
+				draw, rounded corners, very thick, align=center,
+				minimum height=1.2cm, text width=2.7cm
+			},
+			line/.style={-{Latex[length=2.5mm]},thick},
+			font=\small
+			]
+			\node[block,fill=logicblue!10] (a) {模块一\\输入};
+			\node[block,fill=logicgreen!10,right=of a] (b) {模块二\\处理};
+			\node[block,fill=logicorange!10,right=of b] (c) {模块三\\输出};
+			\draw[line] (a) -- (b);
+			\draw[line] (b) -- (c);
+		\end{tikzpicture}
+	}
+	\caption{系统基础逻辑框图与数据流向}
+	\label{fig:basic-block}
+\end{figure}
+
+\subsection{方案比较与选择}
+
+对拟采用的不同方案进行比较，说明最终选择的理由。常用公式可按式~(%
+\ref{eq:demo}) 形式编号，编号按章节自动分层。
+
+\begin{equation}
+\label{eq:demo}
+T = 0.693\,(R_A + 2R_B)\,C
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{主要方案比较}
+\small
+\begin{tabularx}{0.96\textwidth}{p{2.4cm} X X X}
+\toprule
+功能 & 方案一 & 方案二 & 最终选择理由\\
+\midrule
+模块一 & 实现方式 A & 实现方式 B & 简要说明选择依据\\
+模块二 & 实现方式 A & 实现方式 B & 简要说明选择依据\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{主要器件介绍}
+
+\subsection{器件一}
+
+介绍器件功能、引脚和控制端含义，并引用数据手册\cite{ne555}。器件主要
+控制信号如表~\ref{tab:device} 所示。
+
+\begin{table}[H]
+\centering
+\caption{器件主要控制信号}
+\label{tab:device}
+\begin{tabular}{c c p{8.2cm}}
+\toprule
+信号 & 引脚 & 作用\\
+\midrule
+CLK & 15 & 有效边沿到来时更新状态\\
+MR  & 9  & 将计数状态复位\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{单元模块电路设计}
+
+\subsection{模块一}
+
+说明模块的电路结构、工作原理和参数计算。模块连接关系可使用仿真截图，
+未提供图片时模板会自动显示占位框，如图~\ref{fig:demo-single} 所示；
+把对应文件放入 \texttt{figures/} 目录后重新编译即可替换。
+
+\debugfigure[5cm]{module_demo.png}{模块一连接关系}{fig:demo-single}
+
+并排两张图可使用 \texttt{\textbackslash debugpair} 命令，如图~%
+\ref{fig:demo-pair} 所示。
+
+\debugpair[4cm]{module_demo_a.png}{状态一}{module_demo_b.png}{状态二}%
+{模块一两种工作状态}{fig:demo-pair}
+
+\designbox{设计要点：此处用 \texttt{\textbackslash designbox} 命令
+突出需要特别说明的工程注意事项或设计结论。}
+
+\clearpage
+\section{电路调试}
+
+\subsection{调试方法与准备}
+
+调试采用先静态检查、再局部运行、最后整机联调的方法。分级调试计划如
+表~\ref{tab:testplan} 所示。
+
+\begin{table}[H]
+\centering
+\caption{分级调试计划}
+\label{tab:testplan}
+\small
+\begin{tabularx}{0.96\textwidth}{c l X X}
+\toprule
+步骤 & 模块 & 操作 & 合格判据\\
+\midrule
+1 & 时钟 & 测量时钟周期 & 周期与计算值一致\\
+2 & 计数 & 观察计数输出 & 按预期顺序变化\\
+3 & 显示 & 观察显示结果 & 与内部状态一一对应\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{系统功能与指标参数}
+
+汇总系统各项功能与指标，确认满足设计要求。
+
+\begin{table}[H]
+\centering
+\caption{系统功能与指标参数汇总}
+\begin{tabularx}{0.95\textwidth}{l l X}
+\toprule
+项目 & 指标或状态 & 说明\\
+\midrule
+功能一 & 正常 & 简要说明\\
+功能二 & 正常 & 简要说明\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{结论}
+
+总结本次课程设计完成的工作、得到的主要结论、存在的不足和改进方向。
+结论应与设计目标前后呼应，不引入新内容。
+
+\clearpage
+\section{致谢}
+
+感谢指导教师在课程设计期间给予的指导。感谢西华大学电气与电子信息学院
+提供课程平台和学习条件。感谢同学在问题讨论中的帮助。
+
+\clearpage
+\section{参考文献}
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.75em}
+\bibitem{yanshi} 阎石. 数字电子技术基础（第六版）[M]. 北京: 高等教育出版社, 2016.
+\bibitem{kang} 康华光. 电子技术基础：数字部分（第六版）[M]. 北京: 高等教育出版社, 2014.
+\bibitem{ne555} Texas Instruments. NE555 Precision Timers [EB/OL]. Dallas: Texas Instruments, 2014.
+\end{thebibliography}
+
+%%---------- 附录（横向页面） ----------
+\clearpage
+\begin{landscape}
+\section*{附录}
+\addcontentsline{toc}{section}{\protect\songtibold\bfseries 附录}
+\thispagestyle{fancy}
+\subsection*{附录1\quad 原理电路总图}
+\addcontentsline{toc}{subsection}{附录1 原理电路总图}
+\vspace{0.5em}
+\begin{center}
+% 替换为实际原理图文件；暂用占位框演示。
+\fcolorbox{schoolblue}{placeholdergray}{%
+  \begin{minipage}[c][0.78\textheight][c]{0.92\linewidth}
+  \centering\heiti 待替换的原理电路总图\par
+  \vspace{0.5em}
+  \texttt{schematic\_overview.pdf}
+  \end{minipage}}
+\end{center}
+\vfill
+\noindent 注：总图由当前工程导出，图内模块名称、操作提示和设计者信息均采用中文标注。
+\end{landscape}
+
+\end{document}
